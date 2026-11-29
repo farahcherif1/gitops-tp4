@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/farahcherif1/gitops-tp4.git
-    targetRevision: main
+    targetRevision: feature/observability
     path: overlays/dev
   destination:
     server: https://kubernetes.default.svc
