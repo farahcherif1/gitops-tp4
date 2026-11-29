@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - servicemonitors/argocd-metrics.yaml
+  - servicemonitors/argocd-server-metrics.yaml
+  - servicemonitors/argocd-repo-server-metrics.yaml
+  - servicemonitors/web-podmonitor.yaml
+  - alerts/gitops-alerts.yaml

@@ -1,0 +1,30 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gitops-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: gitops.rules
+      rules:
+        - alert: ArgoAppDegraded
+          expr: argocd_app_info{health_status="Degraded"} == 1
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.name }} est Degraded depuis plus de 2 minutes"
+        - alert: ArgoAppOutOfSync
+          expr: argocd_app_info{sync_status="OutOfSync"} == 1
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.name }} est OutOfSync depuis plus de 2 minutes"
+        - alert: WebImagePullError
+          expr: kube_pod_container_status_waiting_reason{namespace="web",reason=~"ErrImagePull|ImagePullBackOff"} == 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Le pod {{ $labels.pod }} ne peut pas tirer son image"
