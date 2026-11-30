@@ -18,6 +18,7 @@ spec:
             podMonitorSelectorNilUsesHelmValues: false
             ruleSelectorNilUsesHelmValues: false
         grafana:
+          adminPassword: "grafana-pwd"
           sidecar:
             dashboards:
               enabled: true
