@@ -17,12 +17,33 @@ spec:
             serviceMonitorSelectorNilUsesHelmValues: false
             podMonitorSelectorNilUsesHelmValues: false
             ruleSelectorNilUsesHelmValues: false
+            retention: 6h
+            resources:
+              requests:
+                cpu: 100m
+                memory: 400Mi
+              limits:
+                memory: 1Gi
+        alertmanager:
+          alertmanagerSpec:
+            resources:
+              requests:
+                memory: 50Mi
+              limits:
+                memory: 128Mi
         grafana:
           adminPassword: "grafana-pwd"
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 384Mi
           sidecar:
             dashboards:
               enabled: true
               label: grafana_dashboard
+        nodeExporter:
+          enabled: false
         kubeEtcd:
           enabled: false
         kubeScheduler:
